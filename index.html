@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="README Studio — Build a stunning GitHub profile README in minutes. Free, fast, and private." />
+  <title>README Studio — Craft Your GitHub Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="bg-grid"></div>
+
+  <div class="app" id="app">
+    <!-- Sidebar / Brand -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 8l-4 4 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M17 8l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 4l-4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">README <span class="accent">Studio</span></div>
+          <div class="brand-tag">Craft your GitHub story</div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-label">Your progress</div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-text"><span id="progressPct">0%</span> complete</div>
+        </div>
+        <div class="step-dots" id="stepDots"></div>
+      </div>
+
+      <nav class="step-nav" id="stepNav">
+        <!-- filled by JS -->
+      </nav>
+
+      <div class="side-footer">
+        <p>🔒 100% private. Everything runs in your browser.</p>
+        <a class="gh-link" href="https://github.com/Anamol-yadav7061/readme-studio" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.515 2.865 8.342 6.839 9.693.5.095.682-.221.682-.492 0-.242-.009-.885-.014-1.737-2.782.62-3.369-1.37-3.369-1.37-.454-1.184-1.11-1.5-1.11-1.5-.908-.637.069-.624.069-.624 1.003.072 1.531 1.056 1.531 1.056.892 1.566 2.341 1.114 2.91.852.091-.662.35-1.114.636-1.37-2.22-.259-4.555-1.139-4.555-5.07 0-1.12.39-2.036 1.03-2.754-.103-.26-.447-1.303.098-2.716 0 0 .84-.275 2.75 1.052A9.38 9.38 0 0 1 12 6.96c.85.004 1.705.118 2.504.346 1.909-1.327 2.748-1.052 2.748-1.052.546 1.413.202 2.456.1 2.716.64.718 1.028 1.634 1.028 2.754 0 3.941-2.339 4.808-4.566 5.062.359.318.678.944.678 1.903 0 1.374-.012 2.482-.012 2.82 0 .273.18.591.688.491C19.138 20.592 22 16.767 22 12.253 22 6.59 17.523 2 12 2Z"/></svg>
+          Star on GitHub
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <p class="eyebrow" id="stepEyebrow">STEP 1 OF 6</p>
+          <h1 class="page-title" id="stepTitle">Let's start with you</h1>
+          <p class="page-sub" id="stepSub">The basics that make your README feel personal.</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btnSample" title="Fill with sample data">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l1.8 4.8L18.5 8l-3.9 3.8 1 5.2-3.6-2.2L8.4 17l1-5.2L5.5 8l4.7-1.2L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Fill sample
+          </button>
+          <button class="btn btn-ghost" id="btnReset" title="Clear everything">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Reset
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <!-- Form panel -->
+        <section class="panel form-panel">
+          <div class="panel-inner" id="formContainer">
+            <!-- steps injected by JS -->
+          </div>
+          <div class="form-footer">
+            <button class="btn btn-ghost" id="btnPrev">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Back
+            </button>
+            <div class="form-footer-right">
+              <span class="step-count" id="stepCount">1 / 6</span>
+              <button class="btn btn-primary" id="btnNext">
+                Next
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Preview panel -->
+        <section class="panel preview-panel">
+          <div class="preview-top">
+            <div class="preview-tabs">
+              <button class="ptab active" data-tab="preview" id="tabPreview">
+                <span class="ptab-dot"></span> Preview
+              </button>
+              <button class="ptab" data-tab="markdown" id="tabMarkdown">
+                <span class="ptab-dot"></span> Markdown
+              </button>
+            </div>
+            <div class="preview-actions">
+              <button class="btn btn-small btn-ghost" id="btnCopy" title="Copy markdown">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 15H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span id="copyLabel">Copy</span>
+              </button>
+              <button class="btn btn-small btn-primary" id="btnDownload" title="Download README.md">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                Download
+              </button>
+            </div>
+          </div>
+          <div class="preview-body">
+            <div class="preview-render" id="previewRender">
+              <!-- rendered preview -->
+            </div>
+            <div class="preview-markdown" id="previewMarkdown" style="display:none;">
+              <pre><code id="markdownCode"></code></pre>
+            </div>
+          </div>
+          <div class="preview-bottom">
+            <span class="live-badge"><span class="live-dot"></span>Live preview</span>
+            <span class="char-count" id="charCount">0 characters</span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
